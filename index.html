@@ -3,270 +3,354 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<title>CHILVA VOICE - AI Call Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>CHILVA VOICE | Personal AI Call Assistant</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b16;color:#fff;font-family:Arial,sans-serif}
-header{padding:24px;background:linear-gradient(120deg,#17264a,#10172c);border-bottom:1px solid #293958}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#54d9ff}
-.tag,.small{color:#9baecc;font-size:12px}
-.container{padding:18px;max-width:650px;margin:auto}
-.card{background:#111a30;border:1px solid #293958;border-radius:17px;padding:18px;margin-bottom:16px}
-h2{font-size:24px}
-h3{font-size:16px}
-label{display:block;margin-top:13px;font-size:12px;color:#aab9d5}
-input,select,button{width:100%;padding:14px;margin-top:9px;border-radius:10px;border:1px solid #334664;background:#18243c;color:white;font-size:14px}
-button{background:#176bce;border:0;font-weight:bold}
-.secondary{background:#26344e}
-.danger{background:#9b3447}
-.result{padding:13px;background:#0b1325;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.7}
-.status{display:inline-block;padding:7px 12px;border-radius:20px;background:#153e37;color:#65f2c0;font-size:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wave{height:65px;display:flex;align-items:center;justify-content:center;gap:5px}
-.wave i{width:5px;height:18px;border-radius:8px;background:#54d9ff;animation:w 1s infinite alternate}
-.wave i:nth-child(2n){animation-delay:.2s}
-@keyframes w{to{height:48px}}
-audio{width:100%;margin-top:12px}
-footer{text-align:center;padding:25px;color:#7586a8;font-size:11px}
+body{margin:0;background:#080d1b;color:#f5f7ff;font-family:Arial,sans-serif;padding:20px}
+.container{max-width:720px;margin:auto}
+header{text-align:center;padding:24px 10px}
+.logo{width:66px;height:66px;border-radius:22px;margin:auto;background:linear-gradient(135deg,#13c9d5,#6657ed);display:grid;place-items:center;font-size:27px;font-weight:bold;box-shadow:0 0 35px #13c9d544}
+h1{letter-spacing:5px;margin:18px 0 6px}
+.sub{color:#9daac5;font-size:13px}
+.card{background:#111a2d;border:1px solid #26344d;border-radius:18px;padding:19px;margin:15px 0}
+h2{font-size:17px;margin:0 0 15px}
+label{display:block;color:#aab8d0;font-size:13px;margin:13px 0 7px}
+select,input,textarea{width:100%;padding:13px;border-radius:10px;background:#080f20;color:white;border:1px solid #33435e;font-size:14px;outline:none}
+button{border:0;border-radius:11px;padding:13px 16px;background:linear-gradient(135deg,#16c8d5,#5964ed);color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button.secondary{background:#263650}
+button.danger{background:#9e3349}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.buttons button{flex:1;min-width:120px}
+.status{padding:12px;background:#0b1426;border-radius:10px;color:#9fe5df;font-size:13px;margin-top:12px}
+.small{font-size:12px;color:#8292ae;line-height:1.6}
+.footer{text-align:center;color:#687995;font-size:12px;padding:25px}
+.history{font-size:13px;color:#b5c2d8;line-height:1.8}
 </style>
 </head>
 <body>
+<div class="container">
+
 <header>
-<div class="logo">CHILVA <span>VOICE</span></div>
-<div class="tag">YOUR PERSONAL AI CALL ASSISTANT</div>
+<div class="logo">C</div>
+<h1>CHILVA</h1>
+<div class="sub">VOICE · PERSONAL AI CALL ASSISTANT</div>
+<p class="small">A smarter and more personal voice experience.</p>
 </header>
 
-<main class="container">
-
-<section class="card">
-<span class="status">● SYSTEM ONLINE</span>
-<h2>Welcome Back</h2>
-<p class="small">Your personal smart voice experience.</p>
-<div class="wave">
-<i></i><i></i><i></i><i></i><i></i>
-<i></i><i></i><i></i><i></i>
-</div>
-<div class="grid">
-<div class="result">AI Engine<br><b>Ready</b></div>
-<div class="result">Languages<br><b>3 Supported</b></div>
-</div>
-</section>
-
-<section class="card">
-<h3>01 / AI Voice Assistant</h3>
-<label>Choose Language</label>
+<div class="card">
+<h2>🎙️ Voice Experience</h2>
+<label>Select Language</label>
 <select id="language">
 <option value="ta-IN">Tamil</option>
 <option value="en-IN">English</option>
 <option value="hi-IN">Hindi</option>
 </select>
 <label>Welcome Message</label>
-<select id="greeting">
-<option value="welcome">Personal Welcome</option>
-<option value="business">Business Welcome</option>
-<option value="busy">Busy Message</option>
-</select>
-<button onclick="speak()">▶ Play AI Voice</button>
+<textarea id="welcome" rows="3">வணக்கம்! CHILVA-க்கு வரவேற்கிறோம். தயவுசெய்து காத்திருக்கவும்.</textarea>
+<div class="buttons">
+<button onclick="speakWelcome()">▶ Play Voice</button>
 <button class="secondary" onclick="stopVoice()">■ Stop Voice</button>
-<div class="result" id="voiceResult">AI Voice Ready</div>
-</section>
+</div>
+<div class="status" id="voiceStatus">Voice system ready.</div>
+</div>
 
-<section class="card">
-<h3>02 / Caller Waiting Music</h3>
-<p class="small">Original electronic waiting tone preview.</p>
-<button onclick="music()">♫ Play Waiting Music</button>
-<button class="secondary" onclick="stopMusic()">■ Stop Music</button>
-<div class="result" id="musicResult">Music Ready</div>
-<p class="small">This is a local preview, not music sent to incoming callers.</p>
-</section>
-
-<section class="card">
-<h3>03 / Personal Mobile Alert</h3>
-<button onclick="alertTest()">♢ Test Custom Alert</button>
-<button class="secondary" onclick="notifications()">Enable Notifications</button>
-<div class="result" id="alertResult">Alert Ready</div>
-</section>
-
-<section class="card">
-<h3>04 / Voice Message Recorder</h3>
-<p class="small">Record a test voice message.</p>
-<button onclick="recordStart()">● Start Recording</button>
-<button class="danger" onclick="recordStop()">■ Stop Recording</button>
-<div class="result" id="recordResult">Recorder Ready</div>
-<audio id="player" controls style="display:none"></audio>
-<a id="download" style="display:none;color:#54d9ff" download="chilva-message.webm">Download Recording</a>
-</section>
-
-<section class="card">
-<h3>05 / Personal Settings</h3>
-<label>Assistant Name</label>
-<input id="assistant" value="CHILVA AI">
-<label>Your Name</label>
-<input id="owner" placeholder="Enter your name">
-<label>Availability</label>
-<select id="availability">
-<option>Available</option>
-<option>Busy</option>
-<option>Do Not Disturb</option>
+<div class="card">
+<h2>✨ CHILVA Brand Pronunciation</h2>
+<p class="small">Hear the brand name as one word.</p>
+<label>Choose pronunciation language</label>
+<select id="brandLanguage">
+<option value="en-IN">English – Chil-va</option>
+<option value="ta-IN">Tamil – சில்வா</option>
+<option value="hi-IN">Hindi – चिल्वा</option>
 </select>
+<div class="buttons">
+<button onclick="speakBrand()">▶ Hear CHILVA</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🎵 Premium Waiting Melody</h2>
+<p class="small">Soft piano-inspired melody with gentle chords.</p>
+<div class="buttons">
+<button onclick="startMusic()">▶ Play Music</button>
+<button class="danger" onclick="stopMusic()">■ Stop Music</button>
+</div>
+<div class="status" id="musicStatus">Waiting melody is ready.</div>
+</div>
+
+<div class="card">
+<h2>📱 Mobile Alert Test</h2>
+<label>Alert message</label>
+<input id="alertMessage" value="CHILVA VOICE - You have a new notification.">
+<div class="buttons">
+<button onclick="testAlert()">Test Alert</button>
+<button class="secondary" onclick="enableNotifications()">Enable Notifications</button>
+</div>
+<div class="status" id="alertStatus">Alert system ready.</div>
+</div>
+
+<div class="card">
+<h2>🎤 Microphone Test</h2>
+<p class="small">Test microphone permission in your browser.</p>
+<div class="buttons">
+<button onclick="startRecording()">Start Recording</button>
+<button class="danger" onclick="stopRecording()">Stop Recording</button>
+</div>
+<audio id="recordedAudio" controls style="width:100%;margin-top:15px;display:none"></audio>
+<div class="status" id="micStatus">Microphone not started.</div>
+</div>
+
+<div class="card">
+<h2>⚙️ Settings</h2>
+<label>Your preferred language</label>
+<select id="preferredLanguage">
+<option value="ta-IN">Tamil</option>
+<option value="en-IN">English</option>
+<option value="hi-IN">Hindi</option>
+</select>
+<div class="buttons">
 <button onclick="saveSettings()">Save Settings</button>
-<div class="result" id="settingsResult">Settings Ready</div>
-</section>
+</div>
+<div class="status" id="settingsStatus">Settings stored on this device.</div>
+</div>
 
-<section class="card">
-<h3>06 / Activity History</h3>
-<div id="history" class="result">No activities yet.</div>
+<div class="card">
+<h2>📋 Activity History</h2>
+<div id="history" class="history">No activity yet.</div>
+<div class="buttons">
 <button class="secondary" onclick="clearHistory()">Clear History</button>
-</section>
+</div>
+</div>
 
-<footer>
-CHILVA TECHNOLOGIES<br>
-CHILVA VOICE © 2026<br>
-Your Voice. Your Identity. Your Assistant.
-</footer>
-</main>
+<div class="card">
+<h2>ℹ️ About CHILVA VOICE</h2>
+<p class="small">
+CHILVA VOICE is a personal voice assistant prototype.
+It demonstrates browser-based voice synthesis, audio melody,
+notifications and microphone functionality.
+</p>
+<p class="small">
+This website does not automatically answer SIM calls,
+play music to callers, or detect actual incoming phone calls.
+Real telephone integration requires additional Android and telephony services.
+</p>
+</div>
+
+<div class="footer">CHILVA TECHNOLOGIES · Built for a smarter voice experience.</div>
+</div>
 
 <script>
-let ctx=null,osc=[];
-let recorder=null,stream=null,chunks=[];
+let audioContext=null;
+let musicTimer=null;
+let musicStep=0;
+let recorder=null;
+let recordedChunks=[];
+let stream=null;
 
-function log(msg){
-let h=JSON.parse(localStorage.getItem("cvHistory")||"[]");
-h.unshift(new Date().toLocaleString()+" - "+msg);
-localStorage.setItem("cvHistory",JSON.stringify(h.slice(0,20)));
-showHistory();
+function logActivity(message){
+let items=JSON.parse(localStorage.getItem("chilvaHistory")||"[]");
+items.unshift(new Date().toLocaleTimeString()+" — "+message);
+items=items.slice(0,8);
+localStorage.setItem("chilvaHistory",JSON.stringify(items));
+renderHistory();
 }
-function esc(s){
+
+function renderHistory(){
+let items=JSON.parse(localStorage.getItem("chilvaHistory")||"[]");
+document.getElementById("history").innerHTML=
+items.length?items.map(x=>"<div>• "+escapeHTML(x)+"</div>").join(""):"No activity yet.";
+}
+
+function escapeHTML(s){
 return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function showHistory(){
-let h=JSON.parse(localStorage.getItem("cvHistory")||"[]");
-document.getElementById("history").innerHTML=h.length?h.map(x=>"<div>"+esc(x)+"</div>").join("<hr>"):"No activities yet.";
+
+function getBrandText(lang){
+if(lang==="ta-IN")return "சில்வா";
+if(lang==="hi-IN")return "चिल्वा";
+return "Chil-va";
 }
-function speak(){
-if(!window.speechSynthesis){alert("Voice not supported");return}
-speechSynthesis.cancel();
-let lang=document.getElementById("language").value;
-let type=document.getElementById("greeting").value;
-let msg={
-"ta-IN":{
-welcome:"வணக்கம்! CHILVA AI உதவியாளருக்கு உங்களை அன்புடன் வரவேற்கிறோம்.",
-business:"வணக்கம்! CHILVA நிறுவனத்தை தொடர்பு கொண்டதற்கு நன்றி. உங்கள் தேவையை தெரிவிக்கவும்.",
-busy:"வணக்கம்! தற்போது அழைப்பை ஏற்க முடியவில்லை. உங்கள் செய்தியை பதிவு செய்யவும்."
-},
-"en-IN":{
-welcome:"Hello! Welcome to CHILVA AI. How can we help you today?",
-business:"Hello! Thank you for contacting CHILVA. Please tell us how we can help.",
-busy:"Hello! I am currently unavailable. Please leave your message."
-},
-"hi-IN":{
-welcome:"नमस्ते! CHILVA AI में आपका स्वागत है।",
-business:"नमस्ते! CHILVA से संपर्क करने के लिए धन्यवाद।",
-busy:"नमस्ते! अभी कॉल का जवाब देना संभव नहीं है। कृपया अपना संदेश छोड़ें।"
-}};
-let u=new SpeechSynthesisUtterance(msg[lang][type]);
-u.lang=lang;u.rate=.9;
-u.onstart=()=>document.getElementById("voiceResult").textContent="AI is speaking...";
-u.onend=()=>document.getElementById("voiceResult").textContent="Voice completed.";
-speechSynthesis.speak(u);
-log("AI voice played");
-}
-function stopVoice(){
-speechSynthesis.cancel();
-document.getElementById("voiceResult").textContent="Voice stopped";
-}
-function music(){
-stopMusic();
-try{
-ctx=new(window.AudioContext||window.webkitAudioContext)();
-[440,554.37,659.25].forEach(f=>{
-let o=ctx.createOscillator(),g=ctx.createGain();
-o.frequency.value=f;o.type="sine";g.gain.value=.025;
-o.connect(g);g.connect(ctx.destination);o.start();osc.push(o);
-});
-document.getElementById("musicResult").textContent="Music playing";
-log("Waiting music preview played");
-}catch(e){document.getElementById("musicResult").textContent="Audio unavailable";}
-}
-function stopMusic(){
-osc.forEach(o=>{try{o.stop()}catch(e){}});
-osc=[];
-if(ctx){ctx.close();ctx=null}
-document.getElementById("musicResult").textContent="Music stopped";
-}
-function alertTest(){
-let name=document.getElementById("assistant").value||"CHILVA AI";
-if(navigator.vibrate)navigator.vibrate([200,100,200]);
-let u=new SpeechSynthesisUtterance(name+". You have a test alert.");
-u.lang=document.getElementById("language").value;
-speechSynthesis.speak(u);
-document.getElementById("alertResult").textContent="Alert tested";
-log("Custom mobile alert tested");
-}
-async function notifications(){
-if(!("Notification" in window)){
-document.getElementById("alertResult").textContent="Notifications unsupported";
+
+function speak(text,lang,statusId){
+if(!("speechSynthesis" in window)){
+document.getElementById(statusId).textContent="Speech is not supported.";
 return;
 }
-let p=await Notification.requestPermission();
-document.getElementById("alertResult").textContent="Permission: "+p;
-if(p==="granted")new Notification("CHILVA VOICE",{body:"Your assistant is ready"});
+speechSynthesis.cancel();
+let utterance=new SpeechSynthesisUtterance(text);
+utterance.lang=lang;
+utterance.rate=0.88;
+utterance.pitch=1.02;
+let voices=speechSynthesis.getVoices();
+let voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())
+||voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
+if(voice)utterance.voice=voice;
+utterance.onstart=()=>document.getElementById(statusId).textContent="Speaking...";
+utterance.onend=()=>document.getElementById(statusId).textContent="Voice playback completed.";
+utterance.onerror=()=>document.getElementById(statusId).textContent="Voice playback error.";
+speechSynthesis.speak(utterance);
 }
-async function recordStart(){
+
+function speakWelcome(){
+let lang=document.getElementById("language").value;
+let text=document.getElementById("welcome").value;
+speak(text,lang,"voiceStatus");
+logActivity("Welcome voice played");
+}
+
+function speakBrand(){
+let lang=document.getElementById("brandLanguage").value;
+speak(getBrandText(lang),lang,"voiceStatus");
+logActivity("CHILVA brand pronunciation tested");
+}
+
+function stopVoice(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+document.getElementById("voiceStatus").textContent="Voice stopped.";
+}
+
+function startMusic(){
+stopMusic();
 try{
-if(!navigator.mediaDevices?.getUserMedia)throw Error("Open the HTTPS website in Chrome.");
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+audioContext.resume();
+musicStep=0;
+
+const melody=[
+[523.25,659.25,783.99],
+[493.88,587.33,739.99],
+[440.00,554.37,659.25],
+[392.00,493.88,587.33],
+[440.00,554.37,659.25],
+[493.88,587.33,739.99],
+[523.25,659.25,783.99],
+[587.33,698.46,880.00]
+];
+
+function playNote(freq,start,duration,volume){
+let osc=audioContext.createOscillator();
+let gain=audioContext.createGain();
+osc.type="sine";
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(0.0001,start);
+gain.gain.exponentialRampToValueAtTime(volume,start+0.04);
+gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+osc.connect(gain);
+gain.connect(audioContext.destination);
+osc.start(start);
+osc.stop(start+duration+0.05);
+}
+
+function tick(){
+if(!audioContext)return;
+let notes=melody[musicStep%melody.length];
+let now=audioContext.currentTime;
+playNote(notes[0],now,0.65,0.075);
+playNote(notes[1],now+0.12,0.7,0.045);
+playNote(notes[2],now+0.25,0.85,0.035);
+musicStep++;
+}
+tick();
+musicTimer=setInterval(tick,1000);
+document.getElementById("musicStatus").textContent="Premium melody playing...";
+logActivity("Waiting melody started");
+}catch(e){
+document.getElementById("musicStatus").textContent="Audio could not start. Tap Play again.";
+}
+}
+
+function stopMusic(){
+if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+if(audioContext){
+audioContext.close();
+audioContext=null;
+}
+document.getElementById("musicStatus").textContent="Music stopped.";
+}
+
+async function enableNotifications(){
+if(!("Notification" in window)){
+document.getElementById("alertStatus").textContent="Notifications not supported.";
+return;
+}
+let permission=await Notification.requestPermission();
+document.getElementById("alertStatus").textContent="Notification permission: "+permission;
+logActivity("Notification permission: "+permission);
+}
+
+function testAlert(){
+let message=document.getElementById("alertMessage").value;
+speak(message,"en-IN","alertStatus");
+if("Notification" in window&&Notification.permission==="granted"){
+new Notification("CHILVA VOICE",{body:message});
+}
+logActivity("Mobile alert tested");
+}
+
+async function startRecording(){
+try{
 stream=await navigator.mediaDevices.getUserMedia({audio:true});
-chunks=[];
+recordedChunks=[];
 recorder=new MediaRecorder(stream);
-recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+recorder.ondataavailable=e=>{
+if(e.data.size>0)recordedChunks.push(e.data);
+};
 recorder.onstop=()=>{
-let blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+let blob=new Blob(recordedChunks,{type:"audio/webm"});
 let url=URL.createObjectURL(blob);
-let p=document.getElementById("player");
-p.src=url;p.style.display="block";
-let d=document.getElementById("download");
-d.href=url;d.style.display="block";
-document.getElementById("recordResult").textContent="Recording ready";
+let player=document.getElementById("recordedAudio");
+player.src=url;
+player.style.display="block";
 stream.getTracks().forEach(t=>t.stop());
-log("Voice message recorded");
+stream=null;
 };
 recorder.start();
-document.getElementById("recordResult").textContent="Recording...";
+document.getElementById("micStatus").textContent="Recording... Tap Stop when finished.";
+logActivity("Microphone recording started");
 }catch(e){
-document.getElementById("recordResult").textContent=e.message;
+document.getElementById("micStatus").textContent="Microphone permission denied or unavailable.";
 }
 }
-function recordStop(){
-if(recorder&&recorder.state==="recording")recorder.stop();
-else document.getElementById("recordResult").textContent="No active recording";
+
+function stopRecording(){
+if(recorder&&recorder.state!=="inactive"){
+recorder.stop();
+document.getElementById("micStatus").textContent="Recording completed.";
+logActivity("Microphone recording completed");
+}else{
+document.getElementById("micStatus").textContent="No active recording.";
 }
+}
+
 function saveSettings(){
-let s={
-assistant:document.getElementById("assistant").value,
-owner:document.getElementById("owner").value,
-availability:document.getElementById("availability").value
+let settings={
+language:document.getElementById("preferredLanguage").value,
+welcome:document.getElementById("welcome").value
 };
-localStorage.setItem("cvSettings",JSON.stringify(s));
-document.getElementById("settingsResult").textContent="Settings saved";
-log("Settings updated");
+localStorage.setItem("chilvaSettings",JSON.stringify(settings));
+document.getElementById("settingsStatus").textContent="Settings saved on this device.";
+logActivity("Settings saved");
 }
-function clearHistory(){
-if(confirm("Clear activity history?")){
-localStorage.removeItem("cvHistory");showHistory();
-}
-}
+
 function loadSettings(){
-let s=JSON.parse(localStorage.getItem("cvSettings")||"{}");
-if(s.assistant)document.getElementById("assistant").value=s.assistant;
-if(s.owner)document.getElementById("owner").value=s.owner;
-if(s.availability)document.getElementById("availability").value=s.availability;
-showHistory();
+let s=JSON.parse(localStorage.getItem("chilvaSettings")||"null");
+if(s){
+document.getElementById("preferredLanguage").value=s.language||"ta-IN";
+document.getElementById("language").value=s.language||"ta-IN";
+if(s.welcome)document.getElementById("welcome").value=s.welcome;
 }
+renderHistory();
+}
+
+function clearHistory(){
+localStorage.removeItem("chilvaHistory");
+renderHistory();
+}
+
 loadSettings();
+if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
 </html>
-
