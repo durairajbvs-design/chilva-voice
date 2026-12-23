@@ -4,353 +4,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>CHILVA VOICE | Personal AI Call Assistant</title>
+<meta name="theme-color" content="#080b16">
+<title>DURAIRAJ | Personal Voice Experience</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#f5f7ff;font-family:Arial,sans-serif;padding:20px}
-.container{max-width:720px;margin:auto}
-header{text-align:center;padding:24px 10px}
-.logo{width:66px;height:66px;border-radius:22px;margin:auto;background:linear-gradient(135deg,#13c9d5,#6657ed);display:grid;place-items:center;font-size:27px;font-weight:bold;box-shadow:0 0 35px #13c9d544}
-h1{letter-spacing:5px;margin:18px 0 6px}
-.sub{color:#9daac5;font-size:13px}
-.card{background:#111a2d;border:1px solid #26344d;border-radius:18px;padding:19px;margin:15px 0}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#17254a,#080b16 60%);
+ color:#fff;
+ min-height:100vh;
+}
+.container{max-width:650px;margin:auto;padding:25px 17px 45px}
+header{text-align:center;padding:25px 10px}
+.logo{
+ font-size:38px;font-weight:900;letter-spacing:5px;
+ background:linear-gradient(90deg,#fff,#79c8ff,#b99aff);
+ -webkit-background-clip:text;color:transparent;
+}
+.tagline{color:#9daecb;font-size:12px;letter-spacing:3px;margin-top:9px}
+.card{
+ background:rgba(255,255,255,.055);
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:20px;padding:20px;margin:16px 0;
+ box-shadow:0 10px 35px #0004;
+}
 h2{font-size:17px;margin:0 0 15px}
-label{display:block;color:#aab8d0;font-size:13px;margin:13px 0 7px}
-select,input,textarea{width:100%;padding:13px;border-radius:10px;background:#080f20;color:white;border:1px solid #33435e;font-size:14px;outline:none}
-button{border:0;border-radius:11px;padding:13px 16px;background:linear-gradient(135deg,#16c8d5,#5964ed);color:white;font-weight:bold;font-size:14px;cursor:pointer}
-button.secondary{background:#263650}
-button.danger{background:#9e3349}
-.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.buttons button{flex:1;min-width:120px}
-.status{padding:12px;background:#0b1426;border-radius:10px;color:#9fe5df;font-size:13px;margin-top:12px}
-.small{font-size:12px;color:#8292ae;line-height:1.6}
-.footer{text-align:center;color:#687995;font-size:12px;padding:25px}
-.history{font-size:13px;color:#b5c2d8;line-height:1.8}
+label{display:block;color:#aebbd3;font-size:13px;margin:13px 0 7px}
+select,textarea,input{
+ width:100%;padding:13px;border-radius:11px;
+ border:1px solid #34415f;background:#111a30;
+ color:white;font-size:15px;outline:none;
+}
+textarea{min-height:95px;resize:vertical;line-height:1.6}
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ color:white;background:linear-gradient(100deg,#246bdb,#744be8);
+ font-weight:bold;font-size:14px;cursor:pointer;
+ margin:7px 5px 0 0;
+}
+button.secondary{background:#26334d}
+button:active{transform:scale(.97)}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.status{font-size:12px;color:#91a8cb;margin-top:12px;line-height:1.6}
+.music-icon{font-size:35px;text-align:center;margin:12px}
+.music-name{text-align:center;font-weight:bold;letter-spacing:2px}
+.music-desc{text-align:center;color:#9eacc7;font-size:12px;line-height:1.6}
+.footer{text-align:center;color:#697b9e;font-size:11px;margin-top:30px;line-height:1.8}
+hr{border:0;border-top:1px solid #ffffff17;margin:18px 0}
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <header>
-<div class="logo">C</div>
-<h1>CHILVA</h1>
-<div class="sub">VOICE · PERSONAL AI CALL ASSISTANT</div>
-<p class="small">A smarter and more personal voice experience.</p>
+ <div class="logo">DURAIRAJ</div>
+ <div class="tagline">PERSONAL VOICE EXPERIENCE</div>
 </header>
 
 <div class="card">
-<h2>🎙️ Voice Experience</h2>
-<label>Select Language</label>
-<select id="language">
-<option value="ta-IN">Tamil</option>
-<option value="en-IN">English</option>
-<option value="hi-IN">Hindi</option>
-</select>
-<label>Welcome Message</label>
-<textarea id="welcome" rows="3">வணக்கம்! CHILVA-க்கு வரவேற்கிறோம். தயவுசெய்து காத்திருக்கவும்.</textarea>
-<div class="buttons">
-<button onclick="speakWelcome()">▶ Play Voice</button>
-<button class="secondary" onclick="stopVoice()">■ Stop Voice</button>
-</div>
-<div class="status" id="voiceStatus">Voice system ready.</div>
+ <h2>🌐 Welcome Language</h2>
+ <label for="language">Choose caller language</label>
+ <select id="language" onchange="changeLanguage()">
+  <option value="ta-IN">தமிழ் (Tamil)</option>
+  <option value="en-IN">English</option>
+  <option value="hi-IN">हिन्दी (Hindi)</option>
+ </select>
+
+ <label for="welcome">Welcome Message</label>
+ <textarea id="welcome">துரைராஜை அழைத்தமைக்கு நன்றி. தயவுசெய்து காத்திருக்கவும்.</textarea>
+
+ <div class="actions">
+  <button onclick="playWelcome()">▶ Play Voice</button>
+  <button class="secondary" onclick="stopVoice()">■ Stop</button>
+ </div>
+ <div class="status" id="voiceStatus">Ready to preview your welcome voice.</div>
 </div>
 
 <div class="card">
-<h2>✨ CHILVA Brand Pronunciation</h2>
-<p class="small">Hear the brand name as one word.</p>
-<label>Choose pronunciation language</label>
-<select id="brandLanguage">
-<option value="en-IN">English – Chil-va</option>
-<option value="ta-IN">Tamil – சில்வா</option>
-<option value="hi-IN">Hindi – चिल्वा</option>
-</select>
-<div class="buttons">
-<button onclick="speakBrand()">▶ Hear CHILVA</button>
-</div>
-</div>
-
-<div class="card">
-<h2>🎵 Premium Waiting Melody</h2>
-<p class="small">Soft piano-inspired melody with gentle chords.</p>
-<div class="buttons">
-<button onclick="startMusic()">▶ Play Music</button>
-<button class="danger" onclick="stopMusic()">■ Stop Music</button>
-</div>
-<div class="status" id="musicStatus">Waiting melody is ready.</div>
+ <h2>🎵 Signature Brand Sound</h2>
+ <div class="music-icon">♫</div>
+ <div class="music-name">DURAIRAJ SIGNATURE</div>
+ <p class="music-desc">
+  Original futuristic electronic sound identity.<br>
+  Premium • Modern • Personal
+ </p>
+ <div style="text-align:center;margin-top:12px">
+  <button onclick="playBrandMusic()">▶ Play Signature Music</button>
+  <button class="secondary" onclick="stopMusic()">■ Stop Music</button>
+ </div>
+ <div class="status" id="musicStatus">Your personal signature sound preview.</div>
 </div>
 
 <div class="card">
-<h2>📱 Mobile Alert Test</h2>
-<label>Alert message</label>
-<input id="alertMessage" value="CHILVA VOICE - You have a new notification.">
-<div class="buttons">
-<button onclick="testAlert()">Test Alert</button>
-<button class="secondary" onclick="enableNotifications()">Enable Notifications</button>
-</div>
-<div class="status" id="alertStatus">Alert system ready.</div>
+ <h2>🔔 Personal Alert Test</h2>
+ <p class="status">Test a browser notification and voice announcement.</p>
+ <div class="actions">
+  <button onclick="testAlert()">Test Notification</button>
+  <button class="secondary" onclick="testAlertVoice()">Test Alert Voice</button>
+ </div>
 </div>
 
 <div class="card">
-<h2>🎤 Microphone Test</h2>
-<p class="small">Test microphone permission in your browser.</p>
-<div class="buttons">
-<button onclick="startRecording()">Start Recording</button>
-<button class="danger" onclick="stopRecording()">Stop Recording</button>
-</div>
-<audio id="recordedAudio" controls style="width:100%;margin-top:15px;display:none"></audio>
-<div class="status" id="micStatus">Microphone not started.</div>
+ <h2>🎙️ Microphone Test</h2>
+ <p class="status">Check whether your device microphone is working.</p>
+ <button onclick="testMicrophone()">Start Microphone Test</button>
+ <div class="status" id="micStatus">Microphone not started.</div>
 </div>
 
 <div class="card">
-<h2>⚙️ Settings</h2>
-<label>Your preferred language</label>
-<select id="preferredLanguage">
-<option value="ta-IN">Tamil</option>
-<option value="en-IN">English</option>
-<option value="hi-IN">Hindi</option>
-</select>
-<div class="buttons">
-<button onclick="saveSettings()">Save Settings</button>
-</div>
-<div class="status" id="settingsStatus">Settings stored on this device.</div>
+ <h2>⚙️ Save Your Preferences</h2>
+ <button onclick="saveSettings()">Save Settings</button>
+ <button class="secondary" onclick="loadSettings()">Restore Saved Settings</button>
+ <div class="status" id="saveStatus"></div>
 </div>
 
 <div class="card">
-<h2>📋 Activity History</h2>
-<div id="history" class="history">No activity yet.</div>
-<div class="buttons">
-<button class="secondary" onclick="clearHistory()">Clear History</button>
-</div>
-</div>
-
-<div class="card">
-<h2>ℹ️ About CHILVA VOICE</h2>
-<p class="small">
-CHILVA VOICE is a personal voice assistant prototype.
-It demonstrates browser-based voice synthesis, audio melody,
-notifications and microphone functionality.
-</p>
-<p class="small">
-This website does not automatically answer SIM calls,
-play music to callers, or detect actual incoming phone calls.
-Real telephone integration requires additional Android and telephony services.
-</p>
+ <h2>ℹ️ Important Information</h2>
+ <p class="status">
+  This is a browser-based personal voice experience prototype.
+  It can preview welcome messages, signature music and browser alerts.
+  It does not automatically answer incoming SIM calls or play music
+  to callers. Real phone-call integration requires supported Android
+  call features and a telephony service.
+ </p>
 </div>
 
-<div class="footer">CHILVA TECHNOLOGIES · Built for a smarter voice experience.</div>
+<div class="footer">
+ DURAIRAJ<br>
+ PERSONAL VOICE EXPERIENCE<br>
+ Made with a personal touch.
+</div>
+
 </div>
 
 <script>
-let audioContext=null;
-let musicTimer=null;
-let musicStep=0;
-let recorder=null;
-let recordedChunks=[];
-let stream=null;
+const messages = {
+ "ta-IN": "துரைராஜை அழைத்தமைக்கு நன்றி. தயவுசெய்து காத்திருக்கவும்.",
+ "en-IN": "Thank you for calling Durairaj. Please stay connected.",
+ "hi-IN": "दुरैराज को कॉल करने के लिए धन्यवाद। कृपया जुड़े रहें।"
+};
 
-function logActivity(message){
-let items=JSON.parse(localStorage.getItem("chilvaHistory")||"[]");
-items.unshift(new Date().toLocaleTimeString()+" — "+message);
-items=items.slice(0,8);
-localStorage.setItem("chilvaHistory",JSON.stringify(items));
-renderHistory();
+let audioContext = null;
+let musicNodes = [];
+let musicTimers = [];
+let musicPlaying = false;
+
+function changeLanguage(){
+ const lang = document.getElementById("language").value;
+ document.getElementById("welcome").value = messages[lang];
+ document.getElementById("voiceStatus").textContent =
+ "Language changed. Preview your welcome message.";
 }
 
-function renderHistory(){
-let items=JSON.parse(localStorage.getItem("chilvaHistory")||"[]");
-document.getElementById("history").innerHTML=
-items.length?items.map(x=>"<div>• "+escapeHTML(x)+"</div>").join(""):"No activity yet.";
+function getVoice(lang){
+ const voices = window.speechSynthesis.getVoices();
+ const prefix = lang.split("-")[0].toLowerCase();
+
+ let voice = voices.find(v =>
+  v.lang.toLowerCase() === lang.toLowerCase()
+ );
+
+ if(!voice){
+  voice = voices.find(v =>
+   v.lang.toLowerCase().startsWith(prefix)
+  );
+ }
+ return voice || null;
 }
 
-function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+function playWelcome(){
+ if(!("speechSynthesis" in window)){
+  document.getElementById("voiceStatus").textContent =
+   "Speech voice is not supported in this browser.";
+  return;
+ }
 
-function getBrandText(lang){
-if(lang==="ta-IN")return "சில்வா";
-if(lang==="hi-IN")return "चिल्वा";
-return "Chil-va";
-}
+ stopVoice();
 
-function speak(text,lang,statusId){
-if(!("speechSynthesis" in window)){
-document.getElementById(statusId).textContent="Speech is not supported.";
-return;
-}
-speechSynthesis.cancel();
-let utterance=new SpeechSynthesisUtterance(text);
-utterance.lang=lang;
-utterance.rate=0.88;
-utterance.pitch=1.02;
-let voices=speechSynthesis.getVoices();
-let voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())
-||voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)));
-if(voice)utterance.voice=voice;
-utterance.onstart=()=>document.getElementById(statusId).textContent="Speaking...";
-utterance.onend=()=>document.getElementById(statusId).textContent="Voice playback completed.";
-utterance.onerror=()=>document.getElementById(statusId).textContent="Voice playback error.";
-speechSynthesis.speak(utterance);
-}
+ const lang = document.getElementById("language").value;
+ const text = document.getElementById("welcome").value.trim();
 
-function speakWelcome(){
-let lang=document.getElementById("language").value;
-let text=document.getElementById("welcome").value;
-speak(text,lang,"voiceStatus");
-logActivity("Welcome voice played");
-}
+ if(!text){
+  document.getElementById("voiceStatus").textContent =
+   "Please enter a welcome message.";
+  return;
+ }
 
-function speakBrand(){
-let lang=document.getElementById("brandLanguage").value;
-speak(getBrandText(lang),lang,"voiceStatus");
-logActivity("CHILVA brand pronunciation tested");
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = lang;
+ utterance.rate = 0.88;
+ utterance.pitch = 0.95;
+ utterance.volume = 1;
+
+ const voice = getVoice(lang);
+ if(voice) utterance.voice = voice;
+
+ utterance.onstart = () => {
+  document.getElementById("voiceStatus").textContent =
+   "Playing " + lang + " welcome voice...";
+ };
+
+ utterance.onend = () => {
+  document.getElementById("voiceStatus").textContent =
+   "Welcome voice preview completed.";
+ };
+
+ utterance.onerror = () => {
+  document.getElementById("voiceStatus").textContent =
+   "Voice preview failed. Check your device speech settings.";
+ };
+
+ window.speechSynthesis.speak(utterance);
 }
 
 function stopVoice(){
-if("speechSynthesis" in window)speechSynthesis.cancel();
-document.getElementById("voiceStatus").textContent="Voice stopped.";
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
 }
 
-function startMusic(){
-stopMusic();
-try{
-audioContext=new(window.AudioContext||window.webkitAudioContext)();
-audioContext.resume();
-musicStep=0;
+function playAlertText(){
+ const lang = document.getElementById("language").value;
+ const alertMessages = {
+  "ta-IN":"துரைராஜ், உங்களுக்கு ஒரு அழைப்பு வருகிறது.",
+  "en-IN":"Durairaj, you have an incoming call.",
+  "hi-IN":"दुरैराज, आपके पास एक कॉल आ रही है।"
+ };
 
-const melody=[
-[523.25,659.25,783.99],
-[493.88,587.33,739.99],
-[440.00,554.37,659.25],
-[392.00,493.88,587.33],
-[440.00,554.37,659.25],
-[493.88,587.33,739.99],
-[523.25,659.25,783.99],
-[587.33,698.46,880.00]
-];
-
-function playNote(freq,start,duration,volume){
-let osc=audioContext.createOscillator();
-let gain=audioContext.createGain();
-osc.type="sine";
-osc.frequency.value=freq;
-gain.gain.setValueAtTime(0.0001,start);
-gain.gain.exponentialRampToValueAtTime(volume,start+0.04);
-gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
-osc.connect(gain);
-gain.connect(audioContext.destination);
-osc.start(start);
-osc.stop(start+duration+0.05);
+ stopVoice();
+ const utterance = new SpeechSynthesisUtterance(alertMessages[lang]);
+ utterance.lang = lang;
+ utterance.rate = 0.9;
+ utterance.pitch = 1;
+ const voice = getVoice(lang);
+ if(voice) utterance.voice = voice;
+ speechSynthesis.speak(utterance);
 }
 
-function tick(){
-if(!audioContext)return;
-let notes=melody[musicStep%melody.length];
-let now=audioContext.currentTime;
-playNote(notes[0],now,0.65,0.075);
-playNote(notes[1],now+0.12,0.7,0.045);
-playNote(notes[2],now+0.25,0.85,0.035);
-musicStep++;
+function testAlertVoice(){
+ playAlertText();
 }
-tick();
-musicTimer=setInterval(tick,1000);
-document.getElementById("musicStatus").textContent="Premium melody playing...";
-logActivity("Waiting melody started");
-}catch(e){
-document.getElementById("musicStatus").textContent="Audio could not start. Tap Play again.";
+
+async function testAlert(){
+ if(!("Notification" in window)){
+  alert("Notifications are not supported in this browser.");
+  return;
+ }
+
+ if(Notification.permission === "granted"){
+  new Notification("DURAIRAJ",{
+   body:"You have a personal alert.",
+   icon:""
+  });
+  playAlertText();
+ }else if(Notification.permission !== "denied"){
+  const permission = await Notification.requestPermission();
+  if(permission === "granted"){
+   new Notification("DURAIRAJ",{
+    body:"You have a personal alert."
+   });
+   playAlertText();
+  }else{
+   alert("Please allow notifications in browser settings.");
+  }
+ }else{
+  alert("Notifications are blocked. Enable them in browser settings.");
+ }
 }
+
+function getAudio(){
+ if(!audioContext){
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+ }
+ if(audioContext.state === "suspended"){
+  audioContext.resume();
+ }
+ return audioContext;
+}
+
+/* Original signature sound: short futuristic electronic identity.
+   It is intentionally not a customer-care hold melody. */
+
+function playBrandMusic(){
+ stopMusic();
+ const ctx = getAudio();
+ musicPlaying = true;
+
+ const notes = [
+  {f:392,t:0,d:.22},
+  {f:523.25,t:.19,d:.24},
+  {f:659.25,t:.40,d:.28},
+  {f:783.99,t:.68,d:.48},
+  {f:1046.5,t:1.05,d:.65},
+  {f:783.99,t:1.65,d:.32},
+  {f:987.77,t:1.95,d:.55}
+ ];
+
+ notes.forEach((note,index)=>{
+  const timer = setTimeout(()=>{
+   if(!musicPlaying) return;
+
+   const osc = ctx.createOscillator();
+   const gain = ctx.createGain();
+   const filter = ctx.createBiquadFilter();
+
+   osc.type = index % 2 === 0 ? "triangle" : "sine";
+   osc.frequency.value = note.f;
+
+   filter.type = "lowpass";
+   filter.frequency.value = 2200;
+
+   gain.gain.setValueAtTime(0,ctx.currentTime);
+   gain.gain.linearRampToValueAtTime(.13,ctx.currentTime+.035);
+   gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+note.d);
+
+   osc.connect(filter);
+   filter.connect(gain);
+   gain.connect(ctx.destination);
+
+   osc.start();
+   osc.stop(ctx.currentTime+note.d+.05);
+
+   musicNodes.push(osc);
+  },note.t*1000);
+
+  musicTimers.push(timer);
+ });
+
+ document.getElementById("musicStatus").textContent =
+  "Playing your original signature sound...";
+ const endTimer = setTimeout(()=>{
+  if(musicPlaying){
+   document.getElementById("musicStatus").textContent =
+    "Signature sound preview completed.";
+   musicPlaying = false;
+  }
+ },2800);
+ musicTimers.push(endTimer);
 }
 
 function stopMusic(){
-if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
-if(audioContext){
-audioContext.close();
-audioContext=null;
-}
-document.getElementById("musicStatus").textContent="Music stopped.";
+ musicPlaying = false;
+ musicTimers.forEach(clearTimeout);
+ musicTimers = [];
+
+ musicNodes.forEach(node=>{
+  try{node.stop()}catch(e){}
+ });
+ musicNodes = [];
+
+ const status = document.getElementById("musicStatus");
+ if(status) status.textContent = "Music stopped.";
 }
 
-async function enableNotifications(){
-if(!("Notification" in window)){
-document.getElementById("alertStatus").textContent="Notifications not supported.";
-return;
-}
-let permission=await Notification.requestPermission();
-document.getElementById("alertStatus").textContent="Notification permission: "+permission;
-logActivity("Notification permission: "+permission);
-}
+async function testMicrophone(){
+ const status = document.getElementById("micStatus");
 
-function testAlert(){
-let message=document.getElementById("alertMessage").value;
-speak(message,"en-IN","alertStatus");
-if("Notification" in window&&Notification.permission==="granted"){
-new Notification("CHILVA VOICE",{body:message});
-}
-logActivity("Mobile alert tested");
-}
-
-async function startRecording(){
-try{
-stream=await navigator.mediaDevices.getUserMedia({audio:true});
-recordedChunks=[];
-recorder=new MediaRecorder(stream);
-recorder.ondataavailable=e=>{
-if(e.data.size>0)recordedChunks.push(e.data);
-};
-recorder.onstop=()=>{
-let blob=new Blob(recordedChunks,{type:"audio/webm"});
-let url=URL.createObjectURL(blob);
-let player=document.getElementById("recordedAudio");
-player.src=url;
-player.style.display="block";
-stream.getTracks().forEach(t=>t.stop());
-stream=null;
-};
-recorder.start();
-document.getElementById("micStatus").textContent="Recording... Tap Stop when finished.";
-logActivity("Microphone recording started");
-}catch(e){
-document.getElementById("micStatus").textContent="Microphone permission denied or unavailable.";
-}
-}
-
-function stopRecording(){
-if(recorder&&recorder.state!=="inactive"){
-recorder.stop();
-document.getElementById("micStatus").textContent="Recording completed.";
-logActivity("Microphone recording completed");
-}else{
-document.getElementById("micStatus").textContent="No active recording.";
-}
+ try{
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  status.textContent = "Microphone is working successfully.";
+  stream.getTracks().forEach(track=>track.stop());
+ }catch(error){
+  status.textContent =
+   "Microphone permission denied or unavailable. Check browser permissions.";
+ }
 }
 
 function saveSettings(){
-let settings={
-language:document.getElementById("preferredLanguage").value,
-welcome:document.getElementById("welcome").value
-};
-localStorage.setItem("chilvaSettings",JSON.stringify(settings));
-document.getElementById("settingsStatus").textContent="Settings saved on this device.";
-logActivity("Settings saved");
+ const settings = {
+  language:document.getElementById("language").value,
+  welcome:document.getElementById("welcome").value
+ };
+
+ localStorage.setItem("durairajVoiceSettings",JSON.stringify(settings));
+ document.getElementById("saveStatus").textContent =
+  "Your settings have been saved on this device.";
 }
 
 function loadSettings(){
-let s=JSON.parse(localStorage.getItem("chilvaSettings")||"null");
-if(s){
-document.getElementById("preferredLanguage").value=s.language||"ta-IN";
-document.getElementById("language").value=s.language||"ta-IN";
-if(s.welcome)document.getElementById("welcome").value=s.welcome;
-}
-renderHistory();
+ const saved = localStorage.getItem("durairajVoiceSettings");
+
+ if(!saved){
+  document.getElementById("saveStatus").textContent =
+   "No saved settings found.";
+  return;
+ }
+
+ const settings = JSON.parse(saved);
+ document.getElementById("language").value = settings.language;
+ document.getElementById("welcome").value = settings.welcome;
+
+ document.getElementById("saveStatus").textContent =
+  "Your saved settings have been restored.";
 }
 
-function clearHistory(){
-localStorage.removeItem("chilvaHistory");
-renderHistory();
-}
+window.speechSynthesis.onvoiceschanged = () => {
+ window.speechSynthesis.getVoices();
+};
 
 loadSettings();
-if("speechSynthesis" in window)speechSynthesis.getVoices();
 </script>
 </body>
 </html>
